@@ -20,6 +20,8 @@ This document provides a comprehensive index of all features, modules, and capab
 - [x] 181+ segment field definitions
 - [x] Table code validation
 - [x] Segment field validation
+- [x] Specific segment validators (MSH, MSA, EVN, PID, PD1, PV1, OBX, OBR, ORC, NTE, AL1, DG1, PR1, UB1, UB2, PDA, ROL, CTD, RMI, and more)
+- [x] Message type validation (29+ ADT message types: ADT_A01 through ADT_A29)
 
 ### Message Processing
 - [x] Batch messages (BHS/BTS)
@@ -115,7 +117,7 @@ This document provides a comprehensive index of all features, modules, and capab
 ## FHIR R4 Features
 
 ### Resources
-- [x] 145+ resources (complete FHIR R4 coverage)
+- [x] 146 resources (complete FHIR R4 coverage)
 - [x] Clinical resources (Patient, Observation, Encounter, Condition, Procedure, AllergyIntolerance, AdverseEvent, ClinicalImpression, DiagnosticReport, ImagingStudy, Specimen, CarePlan, CareTeam, Goal, FamilyMemberHistory, and more)
 - [x] Administrative resources (Organization, Practitioner, PractitionerRole, Person, Location, Schedule, Slot, Appointment, AppointmentResponse, HealthcareService, Endpoint, Account, and more)
 - [x] Financial resources (Claim, ClaimResponse, Coverage, ExplanationOfBenefit, ChargeItem, ChargeItemDefinition, Invoice, PaymentNotice, PaymentReconciliation, and more)

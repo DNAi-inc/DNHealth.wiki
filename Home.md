@@ -44,8 +44,8 @@ DNHealth is a production-grade, pure-Python library suite for healthcare integra
 ### Current Coverage
 
 - **HL7 v2.x**: ~95% complete (618 tables, 237 segments)
-- **HL7 v3**: ~90% complete (6 RIM classes, 30+ data types, 54+ interactions)
-- **FHIR R4**: ~98% complete (145+ resources, 38 operations)
+- **HL7 v3**: ~90% complete (6 RIM classes, 182 data types, 54+ interactions)
+- **FHIR R4**: ~98% complete (146 resources, 38 operations)
 
 ---
 
@@ -262,53 +262,39 @@ assert patient.name[0].given[0] == "John"
 serialized = serialize_fhir_json(patient)
 ```
 
-### Complete Resource Coverage (145+ Resources)
+### Complete Resource Coverage (146 Resources)
 
-#### Clinical Resources
-- Patient, Observation, Encounter, Condition, Procedure
-- AllergyIntolerance, AdverseEvent, ClinicalImpression
-- DiagnosticReport, ImagingStudy, Specimen
-- CarePlan, CareTeam, Goal, FamilyMemberHistory
-- And many more...
+All 146 FHIR R4 resources are fully supported. Complete alphabetical list:
 
-#### Administrative Resources
-- Organization, Practitioner, PractitionerRole, Person
-- Location, Schedule, Slot, Appointment, AppointmentResponse
-- HealthcareService, Endpoint, Account
-- And more...
+**Account**, **ActivityDefinition**, **AdverseEvent**, **AllergyIntolerance**, **Appointment**, **AppointmentResponse**, **AuditEvent**, **Basic**, **Binary**, **BiologicallyDerivedProduct**, **BodyStructure**, **Bundle**, **CapabilityStatement**, **CarePlan**, **CareTeam**, **CatalogEntry**, **ChargeItem**, **ChargeItemDefinition**, **Claim**, **ClaimResponse**, **ClinicalImpression**, **CodeSystem**, **Communication**, **CommunicationRequest**, **CompartmentDefinition**, **Composition**, **ConceptMap**, **Condition**, **Consent**, **Contract**, **Coverage**, **CoverageEligibilityRequest**, **CoverageEligibilityResponse**, **DetectedIssue**, **Device**, **DeviceDefinition**, **DeviceMetric**, **DeviceRequest**, **DeviceUseStatement**, **DiagnosticReport**, **DocumentManifest**, **DocumentReference**, **EffectEvidenceSynthesis**, **Encounter**, **Endpoint**, **EnrollmentRequest**, **EnrollmentResponse**, **EpisodeOfCare**, **EventDefinition**, **Evidence**, **EvidenceVariable**, **ExampleScenario**, **ExplanationOfBenefit**, **FamilyMemberHistory**, **Flag**, **Goal**, **GraphDefinition**, **Group**, **GuidanceResponse**, **HealthcareService**, **ImagingStudy**, **Immunization**, **ImmunizationEvaluation**, **ImmunizationRecommendation**, **ImplementationGuide**, **InsurancePlan**, **Invoice**, **Library**, **Linkage**, **List**, **Location**, **Measure**, **MeasureReport**, **Media**, **Medication**, **MedicationAdministration**, **MedicationDispense**, **MedicationKnowledge**, **MedicationRequest**, **MedicationStatement**, **MedicinalProduct**, **MedicinalProductAuthorization**, **MedicinalProductContraindication**, **MedicinalProductIndication**, **MedicinalProductIngredient**, **MedicinalProductInteraction**, **MedicinalProductManufactured**, **MedicinalProductPackaged**, **MedicinalProductPharmaceutical**, **MedicinalProductUndesirableEffect**, **MessageDefinition**, **MessageHeader**, **MolecularSequence**, **NamingSystem**, **NutritionOrder**, **Observation**, **ObservationDefinition**, **OperationDefinition**, **OperationOutcome**, **Organization**, **OrganizationAffiliation**, **Parameters**, **Patient**, **PaymentNotice**, **PaymentReconciliation**, **Person**, **PlanDefinition**, **Practitioner**, **PractitionerRole**, **Procedure**, **Provenance**, **Questionnaire**, **QuestionnaireResponse**, **RelatedPerson**, **RequestGroup**, **ResearchDefinition**, **ResearchElementDefinition**, **ResearchStudy**, **ResearchSubject**, **RiskAssessment**, **RiskEvidenceSynthesis**, **Schedule**, **SearchParameter**, **ServiceRequest**, **Slot**, **Specimen**, **SpecimenDefinition**, **StructureDefinition**, **StructureMap**, **Subscription**, **Substance**, **SubstanceNucleicAcid**, **SubstancePolymer**, **SubstanceProtein**, **SubstanceReferenceInformation**, **SubstanceSourceMaterial**, **SubstanceSpecification**, **SupplyDelivery**, **SupplyRequest**, **Task**, **TerminologyCapabilities**, **TestReport**, **TestScript**, **ValueSet**, **VerificationResult**, **VisionPrescription**
 
-#### Financial Resources
-- Claim, ClaimResponse, Coverage, ExplanationOfBenefit
-- ChargeItem, ChargeItemDefinition, Invoice
-- PaymentNotice, PaymentReconciliation
-- And more...
+#### Resource Categories
 
-#### Medication Resources
-- Medication, MedicationRequest, MedicationDispense
-- MedicationAdministration, MedicationStatement
-- MedicationKnowledge, MedicationIngredient
-- And more...
+- **Clinical** (28): Patient, Person, RelatedPerson, Group, Encounter, EpisodeOfCare, Observation, ObservationDefinition, DiagnosticReport, ImagingStudy, Condition, ClinicalImpression, DetectedIssue, Procedure, ServiceRequest, CarePlan, CareTeam, Goal, RequestGroup, AllergyIntolerance, AdverseEvent, FamilyMemberHistory, Specimen, SpecimenDefinition, BodyStructure, Media, DocumentReference, DocumentManifest
 
-#### Diagnostic Resources
-- DiagnosticReport, ImagingStudy, Specimen, SpecimenDefinition
-- ObservationDefinition, MolecularSequence
-- And more...
+- **Administrative** (14): Organization, OrganizationAffiliation, HealthcareService, Location, Endpoint, Practitioner, PractitionerRole, Schedule, Slot, Appointment, AppointmentResponse, Account, Basic, Flag
 
-#### Workflow Resources
-- Task, Appointment, AppointmentResponse, Schedule
-- Slot, RequestGroup, Communication, CommunicationRequest
-- And more...
+- **Financial** (12): Claim, ClaimResponse, ExplanationOfBenefit, Coverage, CoverageEligibilityRequest, CoverageEligibilityResponse, InsurancePlan, ChargeItem, ChargeItemDefinition, Invoice, PaymentNotice, PaymentReconciliation
 
-#### Terminology Resources
-- CodeSystem, ValueSet, ConceptMap
-- NamingSystem, TerminologyCapabilities
-- And more...
+- **Medication** (16): Medication, MedicationKnowledge, MedicationRequest, MedicationAdministration, MedicationDispense, MedicationStatement, MedicinalProduct, MedicinalProductAuthorization, MedicinalProductContraindication, MedicinalProductIndication, MedicinalProductIngredient, MedicinalProductInteraction, MedicinalProductManufactured, MedicinalProductPackaged, MedicinalProductPharmaceutical, MedicinalProductUndesirableEffect
 
-#### Conformance Resources
-- StructureDefinition, CapabilityStatement, OperationDefinition
-- SearchParameter, CompartmentDefinition, ImplementationGuide
-- MessageDefinition, GraphDefinition, StructureMap
-- And more...
+- **Diagnostic & Laboratory** (8): DiagnosticReport, ImagingStudy, Specimen, SpecimenDefinition, Observation, ObservationDefinition, MolecularSequence, TestReport, TestScript
+
+- **Workflow** (12): Task, Schedule, Slot, Appointment, AppointmentResponse, Communication, CommunicationRequest, RequestGroup, List, Linkage, EnrollmentRequest, EnrollmentResponse
+
+- **Terminology** (5): CodeSystem, ValueSet, ConceptMap, NamingSystem, TerminologyCapabilities
+
+- **Conformance** (10): StructureDefinition, StructureMap, CapabilityStatement, TerminologyCapabilities, OperationDefinition, SearchParameter, CompartmentDefinition, ImplementationGuide, MessageDefinition, MessageHeader, GraphDefinition
+
+- **Research** (7): ResearchStudy, ResearchSubject, ResearchDefinition, ResearchElementDefinition, Evidence, EvidenceVariable, EffectEvidenceSynthesis, RiskEvidenceSynthesis
+
+- **Quality & Safety** (6): Measure, MeasureReport, Library, ActivityDefinition, PlanDefinition, GuidanceResponse, EventDefinition, RiskAssessment
+
+- **Public Health** (3): Immunization, ImmunizationEvaluation, ImmunizationRecommendation
+
+- **Substance** (7): Substance, SubstanceSpecification, SubstanceNucleicAcid, SubstancePolymer, SubstanceProtein, SubstanceReferenceInformation, SubstanceSourceMaterial
+
+- **Other** (18): AuditEvent, Consent, Contract, Provenance, Questionnaire, QuestionnaireResponse, Composition, CatalogEntry, ExampleScenario, VerificationResult, VisionPrescription, NutritionOrder, SupplyRequest, SupplyDelivery, BiologicallyDerivedProduct, Binary, Bundle, Parameters, OperationOutcome
 
 ### Dual Format Support
 
@@ -870,8 +856,8 @@ results = run_all_official_validations()
 - `dnhealth.dnhealth_hl7v2.parser` - ER7 parsing
 - `dnhealth.dnhealth_hl7v2.serializer` - ER7 serialization
 - `dnhealth.dnhealth_hl7v2.model` - Message models (Message, Segment, Field, Component, Subcomponent)
-- `dnhealth.dnhealth_hl7v2.message_validation` - Message validation
-- `dnhealth.dnhealth_hl7v2.segment_validation` - Segment validation
+- `dnhealth.dnhealth_hl7v2.message_validation` - Message validation (29+ ADT message type validators: ADT_A01 through ADT_A29, plus get_message_type)
+- `dnhealth.dnhealth_hl7v2.segment_validation` - Segment validation (19+ segment validators: MSH, MSA, EVN, PID, PD1, PV1, OBX, OBR, ORC, NTE, AL1, DG1, PR1, UB1, UB2, PDA, ROL, CTD, RMI, and more)
 - `dnhealth.dnhealth_hl7v2.tables` - Code tables (618 tables)
 - `dnhealth.dnhealth_hl7v2.segment_definitions` - Segment field definitions (181+ segments)
 - `dnhealth.dnhealth_hl7v2.datatypes` - Data type validation (133 data types)
@@ -916,7 +902,7 @@ results = run_all_official_validations()
 - `dnhealth.dnhealth_hl7v3.cli` - Command-line tool
 
 #### FHIR R4
-- `dnhealth.dnhealth_fhir.resources` - All FHIR resources (145+ resources)
+- `dnhealth.dnhealth_fhir.resources` - All FHIR resources (146 resources)
 - `dnhealth.dnhealth_fhir.parser_json` - JSON parsing
 - `dnhealth.dnhealth_fhir.parser_xml` - XML parsing
 - `dnhealth.dnhealth_fhir.serializer_json` - JSON serialization
