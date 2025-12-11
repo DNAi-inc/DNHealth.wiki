@@ -51,26 +51,30 @@ DNHealth is a production-grade, pure-Python library suite for healthcare integra
 
 ## Installation
 
-### Basic Installation
+### Installation from GitHub
+
+DNHealth is available directly from GitHub. Install it using:
 
 ```bash
-pip install dnhealth
+git clone https://github.com/DNAi-inc/DNHealth.git
+cd DNHealth
+pip install -e .
 ```
 
 ### With XML Support
 
-For HL7v3 and FHIR XML support (recommended):
+For HL7v3 and FHIR XML support (recommended), ensure you have `lxml` installed:
 
 ```bash
-pip install dnhealth[xml]
+pip install lxml
 ```
 
-### Development Installation
+Or install it along with the package:
 
 ```bash
-git clone https://github.com/dnhealth/dnhealth.git
-cd dnhealth
-pip install -e .
+git clone https://github.com/DNAi-inc/DNHealth.git
+cd DNHealth
+pip install -e ".[xml]"
 ```
 
 ---
