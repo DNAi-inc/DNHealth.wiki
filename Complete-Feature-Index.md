@@ -218,6 +218,136 @@ This document provides a comprehensive index of all features, modules, and capab
 - [x] transform - Transform resource
 - [x] profile-validate - Profile validation
 
+## FHIR R5 Features
+
+### Resources
+- [x] 162+ resources (complete FHIR R5 coverage)
+- [x] All R4 resources with R5 enhancements
+- [x] New R5 resources (EvidenceReport, GenomicStudy, Citation, EncounterHistory, etc.)
+- [x] Enhanced resources with new elements and capabilities
+
+### Parsing & Serialization
+- [x] Version-aware JSON parsing (auto-detects R4/R5)
+- [x] Version-aware JSON serialization
+- [x] Version-aware XML parsing (auto-detects R4/R5)
+- [x] Version-aware XML serialization
+- [x] Format conversion (JSON ↔ XML)
+- [x] Automatic version detection
+- [x] Explicit version specification
+
+### Version Management
+- [x] Version detection from JSON (fhirVersion field, meta.fhirVersion, resource indicators)
+- [x] Version detection from XML (fhirVersion attribute)
+- [x] Version normalization (5.0 → 5.0.0, R5 → 5.0.0)
+- [x] Version constants (FHIR_VERSION_R4, FHIR_VERSION_R5)
+- [x] Resource registry (version-aware resource class lookup)
+- [x] Version-aware routing
+
+### Operations
+- [x] $validate - Resource validation (R5-aware)
+- [x] $validate-code - Code validation (R5-aware)
+- [x] $expand - ValueSet expansion (R5-aware)
+- [x] $lookup - Code system lookup (R5-aware)
+- [x] $translate - Concept map translation (R5-aware)
+- [x] $subsumes - Code subsumption (R5-aware)
+- [x] $closure - Closure table management (R5-aware)
+- [x] $everything - Patient/Encounter everything (R5-aware)
+- [x] $document - Document generation (R5-aware)
+- [x] $process-message - Message processing (R5-aware)
+- [x] $stats - Resource statistics (R5-aware)
+- [x] $meta - Meta operations (R5-aware)
+
+### REST API
+- [x] Version-aware REST API server
+- [x] Version-aware REST API client
+- [x] Version-aware REST storage backend
+- [x] CRUD operations (version-aware)
+- [x] Search operations (version-aware)
+- [x] History and versioning (version-aware)
+- [x] Compartments (version-aware)
+- [x] Batch and transaction (version-aware)
+- [x] Operation endpoints (version-aware)
+- [x] Subscription support (version-aware)
+- [x] Version detection via query parameter
+- [x] Version detection via HTTP header
+- [x] Version-specific CapabilityStatement
+
+### Advanced Features
+- [x] Version-aware FHIRPath evaluation
+- [x] R5 profile validation
+- [x] R5 StructureDefinition support
+- [x] Version-aware search parameter parsing
+- [x] Version-aware search execution
+- [x] Version-aware search results
+- [x] Version-aware search verification
+- [x] R5 code validation
+- [x] R5 ValueSet expansion
+- [x] R5 CodeSystem support
+- [x] R5 ValueSet support
+- [x] R5 ConceptMap support
+- [x] R5 terminology service
+- [x] Extension support (R5-aware)
+- [x] Contained resources (R5-aware)
+- [x] Reference validation (R5-aware)
+- [x] Logical references (R5-aware)
+- [x] Polymorphic types (R5-aware)
+- [x] Narrative generation (R5-aware)
+- [x] Document generation (R5-aware)
+- [x] Messaging support (R5-aware)
+- [x] GraphQL support (R5-aware)
+- [x] Compartments (R5-aware)
+- [x] Conditional operations (R5-aware)
+- [x] Lazy loading (R5-aware)
+- [x] Resource diffing (R5-aware)
+- [x] Resource merging (R5-aware)
+- [x] Canonical URLs (R5-aware)
+- [x] Clinical reasoning (R5-aware)
+- [x] Workflow support (R5-aware)
+- [x] Resource transformation (R5-aware)
+- [x] Slicing support (R5-aware)
+- [x] Array extensions (R5-aware)
+- [x] Resource caching (R5-aware)
+- [x] Batch processing (R5-aware)
+- [x] Patch operations (R5-aware)
+- [x] History and versioning (R5-aware)
+- [x] Versioning utilities (R5-aware)
+- [x] Security context and policies (R5-aware)
+- [x] Subscription engine (R5-aware)
+- [x] Resource tagging (R5-aware)
+- [x] Resource version conversion (R4 ↔ R5)
+- [x] Types support (primitive and complex, R5-aware)
+
+### Backward Compatibility
+- [x] Seamless coexistence with R4 resources
+- [x] Automatic version detection
+- [x] Version-aware resource registry
+- [x] Mixed R4/R5 bundles support
+- [x] Version conversion utilities
+
+### R5 Code Generator
+- [x] Profile parser (StructureDefinition JSON parsing)
+- [x] Element analyzer (element definitions and constraints)
+- [x] Type mapper (FHIR types to Python types)
+- [x] Code generator (Python dataclass generation)
+- [x] Resource generator (orchestration)
+- [x] Command-line interface
+- [x] Programmatic API
+- [x] Dry-run validation
+- [x] Verbose output
+- [x] Custom directories support
+
+### CLI Tool
+- [x] pretty - Pretty-print resource (version-aware)
+- [x] validate - Validate resource (version-aware)
+- [x] to-xml - Convert JSON to XML (version-aware)
+- [x] to-json - Convert XML to JSON (version-aware)
+- [x] search - Search resources (version-aware)
+- [x] diff - Compare resources (version-aware)
+- [x] merge - Merge resources (version-aware)
+- [x] transform - Transform resource (version-aware)
+- [x] profile-validate - Profile validation (version-aware)
+- [x] --fhir-version flag for explicit version specification
+
 ## Cross-Standard Mapping
 
 ### HL7v2 ↔ FHIR
@@ -363,6 +493,8 @@ This document provides a comprehensive index of all features, modules, and capab
 - [x] HL7v3-Technical-Reference.md - HL7v3 technical reference (182 data types, RIM classes, interactions)
 - [x] FHIR-R4-Complete-Guide.md - FHIR R4 usage guide
 - [x] FHIR-R4-Technical-Reference.md - FHIR R4 technical reference (advanced features)
+- [x] FHIR-R5-Complete-Guide.md - FHIR R5 usage guide with version-aware features
+- [x] FHIR-R5-Technical-Reference.md - FHIR R5 technical reference (R5-specific features and advanced capabilities)
 - [x] Utilities-Complete-Reference.md - Complete utilities reference
 - [x] Complete-Feature-Index.md - This comprehensive index
 
@@ -384,16 +516,18 @@ This document provides a comprehensive index of all features, modules, and capab
 
 - [x] HL7v2: All 26 modules documented
 - [x] HL7v3: All 18 modules documented
-- [x] FHIR: All 107 modules documented
+- [x] FHIR R4: All 107 modules documented
+- [x] FHIR R5: All R5 modules documented (version-aware infrastructure, R5 resources, code generator)
 - [x] Mapping: All 7 modules documented
 - [x] Utilities: All 16 modules documented
-- [x] Validation: All validation features documented
+- [x] Validation: All validation features documented (including R5)
 - [x] Errors: All exception types documented
-- [x] CLI Tools: All commands documented
+- [x] CLI Tools: All commands documented (including version-aware commands)
 - [x] Cross-references: All pages cross-referenced
+- [x] Version Management: Version detection, routing, and conversion documented
 
 ---
 
-**Status**: **COMPLETE** - All features, modules, and capabilities are fully documented with code examples and usage patterns.
+**Status**: **COMPLETE** - All features, modules, and capabilities are fully documented with code examples and usage patterns. FHIR R5 implementation fully documented with version-aware features.
 
-*Last Verified: December 9, 2025*
+*Last Verified: December 23, 2025*

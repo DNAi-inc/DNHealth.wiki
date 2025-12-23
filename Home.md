@@ -20,8 +20,10 @@ Welcome to the DNHealth Wiki! This comprehensive guide covers all features, capa
 - [HL7v2 Complete Guide](HL7v2-Complete-Guide.md) - Comprehensive HL7v2 usage guide
 - [HL7v2 Technical Reference](HL7v2-Technical-Reference.md) - Complete technical reference (133 data types, 181+ segments)
 - [HL7v3 Technical Reference](HL7v3-Technical-Reference.md) - Complete technical reference (182 data types, RIM classes, interactions)
-- [FHIR R4 Complete Guide](FHIR-R4-Complete-Guide.md) - Comprehensive FHIR usage guide
+- [FHIR R4 Complete Guide](FHIR-R4-Complete-Guide.md) - Comprehensive FHIR R4 usage guide
 - [FHIR R4 Technical Reference](FHIR-R4-Technical-Reference.md) - Complete technical reference (advanced features)
+- [FHIR R5 Complete Guide](FHIR-R5-Complete-Guide.md) - Comprehensive FHIR R5 usage guide with version-aware features
+- [FHIR R5 Technical Reference](FHIR-R5-Technical-Reference.md) - Complete technical reference (R5-specific features and advanced capabilities)
 - [Utilities Complete Reference](Utilities-Complete-Reference.md) - All utility modules (error handling, logging, validation, retry, recovery, routing, transformation, queue, database, memory, profiling, audit, I/O, network, documentation generator, official validation)
 - [Complete Feature Index](Complete-Feature-Index.md) - Comprehensive checklist of all features and capabilities
 
@@ -29,7 +31,7 @@ Welcome to the DNHealth Wiki! This comprehensive guide covers all features, capa
 
 ## Overview
 
-DNHealth is a production-grade, pure-Python library suite for healthcare integration standards. It provides complete support for **HL7 v2.x**, **HL7 v3**, and **FHIR R4**, enabling seamless interoperability between different healthcare messaging formats.
+DNHealth is a production-grade, pure-Python library suite for healthcare integration standards. It provides complete support for **HL7 v2.x**, **HL7 v3**, **FHIR R4**, and **FHIR R5**, enabling seamless interoperability between different healthcare messaging formats.
 
 ### Key Features
 
@@ -46,6 +48,7 @@ DNHealth is a production-grade, pure-Python library suite for healthcare integra
 - **HL7 v2.x**: ~95% complete (618 tables, 237 segments)
 - **HL7 v3**: ~90% complete (6 RIM classes, 182 data types, 54+ interactions)
 - **FHIR R4**: ~98% complete (146 resources, 38 operations)
+- **FHIR R5**: ~98% complete (162+ resources, version-aware parsing, automatic version detection)
 
 ---
 
@@ -261,6 +264,58 @@ assert patient.name[0].given[0] == "John"
 # Serialize back to JSON
 serialized = serialize_fhir_json(patient)
 ```
+
+---
+
+## FHIR R5 Guide
+
+### Quick Start
+
+DNHealth provides comprehensive support for FHIR R5 with automatic version detection and seamless coexistence with R4 resources.
+
+```python
+from dnhealth.dnhealth_fhir.parser_json import parse_fhir_json
+from dnhealth.dnhealth_fhir.serializer_json import serialize_fhir_json
+from dnhealth.dnhealth_fhir.version import detect_version_from_json
+import json
+
+# Parse a FHIR R5 resource (version detected automatically)
+json_string = """{
+    "resourceType": "Patient",
+    "fhirVersion": "5.0.0",
+    "id": "example",
+    "name": [{
+        "family": "Doe",
+        "given": ["John"]
+    }],
+    "birthDate": "1980-01-01",
+    "gender": "male"
+}"""
+
+# Version is automatically detected from fhirVersion field
+patient = parse_fhir_json(json_string)
+
+# Check detected version
+detected_version = detect_version_from_json(json.loads(json_string))
+print(f"Detected version: {detected_version}")  # Output: 5.0.0
+
+# Access resource elements (same API as R4)
+assert patient.name[0].family == "Doe"
+
+# Serialize back to JSON (includes fhirVersion by default)
+serialized = serialize_fhir_json(patient)
+```
+
+### Key Features
+
+- **162+ R5 Resources**: Complete FHIR R5 resource coverage including new resources (EvidenceReport, GenomicStudy, Citation, etc.)
+- **Version-Aware Parsing**: Automatic version detection from JSON/XML resources
+- **Backward Compatibility**: Seamless coexistence with R4 resources
+- **Dual Format Support**: Full JSON and XML parsing/serialization
+- **R5-Specific Operations**: Support for R5-specific FHIR operations
+- **Profile Validation**: Validate resources against R5 StructureDefinition profiles
+
+**For complete FHIR R5 documentation, see [FHIR R5 Complete Guide](FHIR-R5-Complete-Guide.md)**
 
 ### Complete Resource Coverage (146 Resources)
 
@@ -902,7 +957,7 @@ results = run_all_official_validations()
 - `dnhealth.dnhealth_hl7v3.cli` - Command-line tool
 
 #### FHIR R4
-- `dnhealth.dnhealth_fhir.resources` - All FHIR resources (146 resources)
+- `dnhealth.dnhealth_fhir.resources` - All FHIR R4 resources (146 resources)
 - `dnhealth.dnhealth_fhir.parser_json` - JSON parsing
 - `dnhealth.dnhealth_fhir.parser_xml` - XML parsing
 - `dnhealth.dnhealth_fhir.serializer_json` - JSON serialization
@@ -911,6 +966,17 @@ results = run_all_official_validations()
 - `dnhealth.dnhealth_fhir.validation` - Validation framework
 - `dnhealth.dnhealth_fhir.operations` - FHIR operations (38 operations)
 - `dnhealth.dnhealth_fhir.rest_server` - REST API server
+
+#### FHIR R5
+- `dnhealth.dnhealth_fhir.r5.resources` - All FHIR R5 resources (162+ resources)
+- `dnhealth.dnhealth_fhir.version` - Version detection and management (R4/R5)
+- `dnhealth.dnhealth_fhir.resource_registry` - Version-aware resource registry
+- `dnhealth.dnhealth_fhir.parser_json` - Version-aware JSON parsing (auto-detects R4/R5)
+- `dnhealth.dnhealth_fhir.parser_xml` - Version-aware XML parsing (auto-detects R4/R5)
+- `dnhealth.dnhealth_fhir.serializer_json` - Version-aware JSON serialization
+- `dnhealth.dnhealth_fhir.serializer_xml` - Version-aware XML serialization
+- `dnhealth.dnhealth_fhir.r5_generator` - R5 code generator for automatic resource generation
+- All R4 modules work seamlessly with R5 resources through version-aware infrastructure
 - `dnhealth.dnhealth_fhir.rest_client` - REST API client
 - `dnhealth.dnhealth_fhir.rest_storage` - REST storage backend
 - `dnhealth.dnhealth_fhir.fhirpath` - FHIRPath evaluation
@@ -1067,4 +1133,4 @@ Contributions are welcome! Please see [CONTRIBUTING.md](../CONTRIBUTING.md) for 
 
 ---
 
-*Last Updated: December 9, 2025*
+*Last Updated: December 23, 2025*
