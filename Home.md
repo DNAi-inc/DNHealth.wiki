@@ -9,11 +9,12 @@ Welcome to the DNHealth Wiki! This comprehensive guide covers all features, capa
 3. [HL7 v2.x Guide](#hl7-v2x-guide)
 4. [HL7 v3 Guide](#hl7-v3-guide)
 5. [FHIR R4 Guide](#fhir-r4-guide)
-6. [Cross-Standard Mapping](#cross-standard-mapping)
-7. [Utilities & Infrastructure](#utilities--infrastructure)
-8. [API Reference](#api-reference)
-9. [Best Practices](#best-practices)
-10. [Troubleshooting](#troubleshooting)
+6. [FHIR R5 Guide](#fhir-r5-guide)
+7. [Cross-Standard Mapping](#cross-standard-mapping)
+8. [Utilities & Infrastructure](#utilities--infrastructure)
+9. [API Reference](#api-reference)
+10. [Best Practices](#best-practices)
+11. [Troubleshooting](#troubleshooting)
 
 ### Technical Reference Guides
 
